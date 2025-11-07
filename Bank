@@ -1,0 +1,92 @@
+package com.example.restcrud2.Controller;
+
+import com.example.restcrud2.Model.Customer;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.ArrayList;
+
+public class CustomerController {
+
+    ArrayList<Customer> customers = new ArrayList<>();
+    int id = 1;
+
+
+
+
+    @GetMapping("/get")
+    public ArrayList<Customer> getAll() {
+        return customers; }
+
+
+
+    @PostMapping("/add")
+    public String addCustomer(@RequestBody Customer c) {
+        c.id = id++;
+        customers.add(c);
+        return "added";
+
+    }
+
+    @PutMapping("/update/{index}")
+    public String updateCustomer(@PathVariable int index, @RequestBody Customer c) {
+        customers.set(index, c);
+        return "updated";
+
+    }
+
+    @DeleteMapping("/delete/{index}")
+    public String deleteCustomer(@PathVariable int index) {
+        customers.remove(index);
+        return "deleted";
+    }
+
+    @PutMapping("/deposit/{index}/{amount}")
+    public String deposit(@PathVariable int index, @PathVariable double amount) {
+        Customer c = customers.get(index);
+        c.balance += amount;
+        return "new balance " + c.balance;
+    }
+
+    @PutMapping("/withdraw/{index}/{amount}")
+    public String withdraw(@PathVariable int index, @PathVariable double amount) {
+        Customer c = customers.get(index);
+        if (c.balance >= amount) {
+            c.balance -= amount;
+            return "new balance " + c.balance;
+        } else {
+            return "not enough balance";
+        }
+    }
+}
+
+
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+package com.example.restcrud2.Model;
+
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
+@Data
+@AllArgsConstructor
+public class Customer {
+    public int id;
+    public String username;
+    public double balance;
+
+}
+
+
+
+
+
+
+
+
+
+
+
