@@ -1,0 +1,86 @@
+package com.example.restcrud.Controller;
+
+import com.example.restcrud.API.ApiResponse;
+import com.example.restcrud.Model.Task;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.ArrayList;
+
+@RestController
+@RequestMapping("/api/v1/model")
+public class TaskController {
+
+    ArrayList<Task> tasks = new ArrayList<>();
+
+
+
+
+    @GetMapping("/get")
+    public ArrayList<Task> getTasks() {
+        return tasks;
+    }
+
+    @PostMapping("/add")
+    public String addTask(@RequestBody Task t) {
+         tasks.add(t);
+         return "task added";
+
+     }
+
+    @PutMapping("/update/{index}")
+    public String updateTask(@PathVariable int index, @RequestBody Task t) {
+        tasks.set(index, t);
+          return "updated"; }
+
+
+
+    @DeleteMapping("/delete/{index}")
+    public String deleteTask(@PathVariable int index) {
+        tasks.remove(index);
+        return "deleted";
+    }
+
+
+    @PutMapping("/changestatus/{index}")
+    public String changeStatus(@PathVariable int index) {
+        Task t = tasks.get(index);
+        t.setStatus(!t.isStatus());
+        return "status changed";
+
+    }
+
+
+    @GetMapping("/search/{title}")
+    public Task search(@PathVariable String title) {
+        for (Task t : tasks) {
+            if (t.getTitle().equalsIgnoreCase(title)) {
+                return t;
+            }
+        }
+        return null;
+    }
+}
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+package com.example.restcrud.Model;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
+@Data
+@AllArgsConstructor
+
+    public class Task {
+    private int id;
+    private String title;
+    private String description;
+    private boolean status;
+
+
+}
+
+
+
+
